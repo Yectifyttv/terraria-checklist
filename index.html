@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terraria Checklist</title>
+<meta name="description" content="An interactive Terraria progression checklist, from your first house to the Moon Lord. Progress saves in your browser.">
+<meta name="theme-color" content="#0f1b17">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-tone="start">
+<a class="skip" href="#path">Skip to checklist</a>
+<div class="shell">
+  <aside class="side">
+    <h1>Terraria Checklist</h1>
+
+    <section class="world" aria-label="Playthrough settings">
+      <label class="field">Playthrough <select id="profile"></select></label>
+      <div class="row">
+        <button type="button" id="new">New</button>
+        <button type="button" id="rename">Rename</button>
+        <button type="button" id="delete">Delete</button>
+      </div>
+      <label class="field">Class <select id="cls"></select></label>
+      <label class="field">World evil <select id="evil"></select></label>
+      <label class="field">Difficulty <select id="diff"></select></label>
+    </section>
+
+    <nav id="nav" aria-label="Sections"></nav>
+
+    <div class="foot">
+      <label class="switch"><input type="checkbox" id="motion"> Reduce motion</label>
+      <button type="button" id="reset">Reset this playthrough</button>
+    </div>
+  </aside>
+
+  <main>
+    <div class="bar">
+      <input type="search" id="search" placeholder="Search items" aria-label="Search items" autocomplete="off">
+      <div class="seg" role="group" aria-label="Group items by">
+        <button type="button" data-view="stage">Stage</button>
+        <button type="button" data-view="cat">Category</button>
+      </div>
+      <label class="switch"><input type="checkbox" id="hide"> Hide completed</label>
+    </div>
+    <p id="warn" role="alert" hidden>Your browser is blocking storage, so progress will be lost when you close this page.</p>
+    <div id="path"></div>
+    <footer>
+      <p>Written for vanilla Terraria <span id="ver"></span>. Progress and notes are saved only in this browser.</p>
+      <p>Unofficial fan project, not affiliated with Re-Logic. Icons are original artwork. Details link to the <a href="https://terraria.wiki.gg/" target="_blank" rel="noopener">Terraria Wiki</a>.</p>
+    </footer>
+  </main>
+</div>
+
+<div id="cheer" role="status" aria-live="polite"></div>
+
+<dialog id="dlg">
+  <form method="dialog">
+    <h2 id="dlg-title"></h2>
+    <p id="dlg-text"></p>
+    <label class="field" id="dlg-field">Name <input id="dlg-input" maxlength="40" autocomplete="off"></label>
+    <div class="row">
+      <button value="cancel" formnovalidate>Cancel</button>
+      <button value="ok" id="dlg-ok" class="primary"></button>
+    </div>
+  </form>
+</dialog>
+
+<script src="data.js"></script>
+<script src="sprites.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
